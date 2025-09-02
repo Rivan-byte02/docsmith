@@ -1,0 +1,86 @@
+{
+  "name": "docsmith-vscode",
+  "displayName": "docsmith-vscode",
+  "description": "",
+  "version": "0.0.1",
+  "engines": {
+    "vscode": "^1.103.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "docsmith-vscode.helloWorld",
+        "title": "Hello World"
+      },
+      {
+        "command": "docsmith.scanProject",
+        "title": "DocSmith: Scan Project"
+      },
+      {
+        "command": "docsmith.generateDocsFromIndex",
+        "title": "DocSmith: Generate Docs (From Index)"
+      }
+    ],
+    "configuration": {
+      "title": "DocSmith",
+      "properties": {
+        "docsmith.includes": {
+          "type": "array",
+          "default": [
+            "**/*.{ts,tsx,js,jsx}"
+          ],
+          "description": "Glob patterns to include."
+        },
+        "docsmith.excludes": {
+          "type": "array",
+          "default": [
+            "**/{node_modules,.git,dist,build,coverage,vendor}/**"
+          ],
+          "description": "Glob patterns to exclude."
+        },
+        "docsmith.maxFileKB": {
+          "type": "number",
+          "default": 300,
+          "description": "Skip files larger than this size."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run package",
+    "compile": "webpack",
+    "watch": "webpack --watch",
+    "package": "webpack --mode production --devtool hidden-source-map",
+    "compile-tests": "tsc -p . --outDir out",
+    "watch-tests": "tsc -p . -w --outDir out",
+    "pretest": "npm run compile-tests && npm run compile && npm run lint",
+    "lint": "eslint src",
+    "test": "vscode-test"
+  },
+  "devDependencies": {
+    "@types/mocha": "^10.0.10",
+    "@types/node": "^22.18.0",
+    "@types/vscode": "^1.103.0",
+    "@typescript-eslint/eslint-plugin": "^8.39.0",
+    "@typescript-eslint/parser": "^8.39.0",
+    "@vscode/test-cli": "^0.0.11",
+    "@vscode/test-electron": "^2.5.2",
+    "eslint": "^9.32.0",
+    "ts-loader": "^9.5.2",
+    "typescript": "^5.9.2",
+    "webpack": "^5.101.0",
+    "webpack-cli": "^6.0.1"
+  },
+  "dependencies": {
+    "bottleneck": "^2.19.5",
+    "dotenv": "^17.2.1",
+    "fast-glob": "^3.3.3",
+    "groq-sdk": "^0.30.0",
+    "p-queue": "^8.1.0",
+    "ts-morph": "^26.0.0"
+  }
+}
